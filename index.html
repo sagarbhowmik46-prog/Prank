@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoiceMouse Pro™ Calibration</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            text-align: center; 
+            background-color: #f4f4f9; 
+            color: #333; 
+            padding: 50px; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 80vh;
+        }
+        h1 { color: #0056b3; font-size: 2.5em; margin-bottom: 10px;}
+        .container { 
+            background: white; 
+            padding: 40px; 
+            border-radius: 12px; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1); 
+            max-width: 550px; 
+            width: 100%;
+        }
+        p.subtitle { color: #666; font-size: 1.1em; margin-bottom: 30px; line-height: 1.5; }
+        button { 
+            background-color: #0056b3; 
+            color: white; 
+            border: none; 
+            padding: 15px 30px; 
+            font-size: 18px; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            transition: all 0.2s ease-in-out; 
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0,86,179,0.2);
+        }
+        button:hover { background-color: #004494; transform: translateY(-2px); }
+        button:active { transform: translateY(0); }
+        #status { margin-top: 30px; font-size: 22px; font-weight: bold; color: #d9534f; min-height: 60px; }
+        .hidden { display: none; }
+        .progress-bar { 
+            width: 100%; 
+            background-color: #e9ecef; 
+            border-radius: 8px; 
+            margin-top: 25px; 
+            overflow: hidden; 
+            height: 25px;
+        }
+        .progress { 
+            width: 0%; 
+            height: 100%; 
+            background-color: #28a745; 
+            transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1); 
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>VoiceMouse Pro™</h1>
+        <p class="subtitle">Upgrade your hardware instantly. Our new WebAudio API allows you to control your cursor entirely with your vocal cords. No download required.</p>
+        <button id="startBtn" onclick="advanceCalibration()">Start Audio Calibration</button>
+
+        <div id="calibrationArea" class="hidden">
+            <div class="progress-bar"><div class="progress" id="progress"></div></div>
+            <p id="status">Connecting to local microphone...</p>
+        </div>
+    </div>
+
+    <script>
+        let step = 0;
+        const statusText = document.getElementById("status");
+        const progressBar = document.getElementById("progress");
+        const btn = document.getElementById("startBtn");
+        const area = document.getElementById("calibrationArea");
+
+        // The sequence of ridiculous instructions
+        const messages = [
+            "Microphone detected. Please say 'CLICK' loudly.",
+            "Volume too low. Please shout 'CLICK' directly into your device!",
+            "Still can't hear you. Yell 'CLICK' as loud as you can!",
+            "Almost there! Stand up, wave your arms, and scream 'CLICK'!",
+            "Analyzing acoustics... Great. Now scream 'DOUBLE CLICK'!",
+            "Error: Ambient noise detected. Bark like a dog to reset the audio drivers.",
+            "Just kidding! You look ridiculous. Happy April Fools' Day! 🤡"
+        ];
+
+        function advanceCalibration() {
+            if (step === 0) {
+                area.classList.remove("hidden");
+                btn.style.marginTop = "20px";
+            }
+
+            if (step < messages.length) {
+                statusText.innerText = messages[step];
+                progressBar.style.width = ((step + 1) / messages.length) * 100 + "%";
+                
+                // Change button text to keep the user engaged
+                if (step === 0) btn.innerText = "I said it, continue!";
+                if (step === 1) btn.innerText = "I shouted it, try again!";
+                if (step === 3) btn.innerText = "I'm screaming, is it working?!";
+                if (step === 5) btn.innerText = "Woof! (Reset)";
+                
+                step++;
+            }
+
+            // Hide the button on the final reveal
+            if (step === messages.length) {
+                btn.classList.add("hidden");
+                progressBar.style.backgroundColor = "#0056b3"; // Change bar color to blue for the joke reveal
+            }
+        }
+    </script>
+</body>
+</html>
